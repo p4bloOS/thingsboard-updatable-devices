@@ -13,11 +13,11 @@ services:
     environment:
       - host=host.docker.internal
       - port=1883
-      - accessToken=ODyKE7h3knqdIwdcIEcm
+      - accessToken=0IjZaSwakGFSw50ZVUBI
 
     volumes:
-      - tb-gw-config:/thingsboard_gateway/config
-      - tb-gw-logs:/thingsboard_gateway/logs
+      - tb-gw-configx:/thingsboard_gateway/config
+      - tb-gw-logsx:/thingsboard_gateway/logs
       - ./tb-gw-extensions:/thingsboard_gateway/extensions
       - /var/run/dbus:/var/run/dbus #
       - /dev:/dev #                 # Necesario para usar Bluetooth
@@ -29,7 +29,7 @@ services:
     ports:
       - "5000:5000"
     volumes:
-      - tb-gw-config:/tb-gw-config/
+      - tb-gw-configx:/tb-gw-config/
       - /var/run/dbus:/var/run/dbus #
       - /dev:/dev #                 # Necesario para usar Bluetooth
     # Necessary mapping for Linux
@@ -67,11 +67,11 @@ services:
 
 # Volumes declaration for configurations, extensions and configuration
 volumes:
-  tb-gw-config:
+  tb-gw-configx:
     name: tb-gw-config
-  tb-gw-logs:
+  tb-gw-logsx:
     name: tb-gw-logs
-  tb-gw-extensions:
+  tb-gw-extensionsx:
     name: tb-gw-extensions
   mosquitto-log:
     name: mosquitto-log
