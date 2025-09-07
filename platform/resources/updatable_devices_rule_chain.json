@@ -11,7 +11,7 @@
     }
   },
   "metadata": {
-    "version": 4,
+    "version": 8,
     "firstNodeIndex": 2,
     "nodes": [
       {
@@ -120,7 +120,7 @@
       },
       {
         "type": "org.thingsboard.rule.engine.rest.TbRestApiCallNode",
-        "name": "Rest",
+        "name": "Rest BLE",
         "debugSettings": {
           "failuresEnabled": false,
           "allEnabled": false,
@@ -152,8 +152,8 @@
         },
         "additionalInfo": {
           "description": "",
-          "layoutX": 1100,
-          "layoutY": 849
+          "layoutX": 842,
+          "layoutY": 725
         }
       },
       {
@@ -224,8 +224,8 @@
         },
         "additionalInfo": {
           "description": "",
-          "layoutX": 1102,
-          "layoutY": 482
+          "layoutX": 1103,
+          "layoutY": 192
         }
       },
       {
@@ -246,8 +246,8 @@
         },
         "additionalInfo": {
           "description": "",
-          "layoutX": 1105,
-          "layoutY": 584
+          "layoutX": 1106,
+          "layoutY": 294
         }
       },
       {
@@ -266,8 +266,8 @@
         },
         "additionalInfo": {
           "description": "",
-          "layoutX": 1097,
-          "layoutY": 670
+          "layoutX": 1098,
+          "layoutY": 380
         }
       },
       {
@@ -300,7 +300,7 @@
       },
       {
         "type": "org.thingsboard.rule.engine.filter.TbJsFilterNode",
-        "name": "ota_connectivity == \"BLE\"",
+        "name": "(\"BLE\" o \"LoRa\") == ota_connectivity",
         "debugSettings": {
           "failuresEnabled": false,
           "allEnabled": false,
@@ -311,7 +311,7 @@
         "configurationVersion": 0,
         "configuration": {
           "scriptLang": "JS",
-          "jsScript": "return metadata.cs_ota_connectivity == \"BLE\" ;",
+          "jsScript": "return metadata.cs_ota_connectivity == \"BLE\" || metadata.cs_ota_connectivity == \"LoRa\" ;",
           "tbelScript": "return metadata.ota_connectivity == \"BLE\" ;"
         },
         "additionalInfo": {
@@ -345,8 +345,118 @@
         },
         "additionalInfo": {
           "description": "",
+          "layoutX": 1098,
+          "layoutY": 474
+        }
+      },
+      {
+        "type": "org.thingsboard.rule.engine.filter.TbJsFilterNode",
+        "name": "\"BLE\" == ota_connectivity",
+        "debugSettings": {
+          "failuresEnabled": false,
+          "allEnabled": false,
+          "allEnabledUntil": 0
+        },
+        "singletonMode": false,
+        "queueName": null,
+        "configurationVersion": 0,
+        "configuration": {
+          "scriptLang": "JS",
+          "jsScript": "return metadata.cs_ota_connectivity == \"BLE\" ;",
+          "tbelScript": "return metadata.ota_connectivity == \"BLE\" ;"
+        },
+        "additionalInfo": {
+          "description": "",
+          "layoutX": 850,
+          "layoutY": 645
+        }
+      },
+      {
+        "type": "org.thingsboard.rule.engine.filter.TbJsFilterNode",
+        "name": "\"LoRa\" == ota_connectivity",
+        "debugSettings": {
+          "failuresEnabled": false,
+          "allEnabled": false,
+          "allEnabledUntil": 1755965276910
+        },
+        "singletonMode": false,
+        "queueName": null,
+        "configurationVersion": 0,
+        "configuration": {
+          "scriptLang": "JS",
+          "jsScript": "return metadata.cs_ota_connectivity == \"LoRa\" ;",
+          "tbelScript": "return metadata.ota_connectivity == \"BLE\" ;"
+        },
+        "additionalInfo": {
+          "description": "",
           "layoutX": 1097,
-          "layoutY": 764
+          "layoutY": 642
+        }
+      },
+      {
+        "type": "org.thingsboard.rule.engine.rest.TbRestApiCallNode",
+        "name": "Rest LoRa",
+        "debugSettings": {
+          "failuresEnabled": false,
+          "allEnabled": false,
+          "allEnabledUntil": 1755965276910
+        },
+        "singletonMode": false,
+        "queueName": null,
+        "configurationVersion": 3,
+        "configuration": {
+          "restEndpointUrlPattern": "http://172.17.0.1:5000/trigger_lora_ota_transfer?device_name=${deviceName}&fw_title=${shared_fw_title}&fw_version=${shared_fw_version}&access_token=${credentials}&lora_id=${cs_lora_id}",
+          "requestMethod": "POST",
+          "useSimpleClientHttpFactory": false,
+          "parseToPlainText": true,
+          "ignoreRequestBody": true,
+          "enableProxy": false,
+          "useSystemProxyProperties": false,
+          "proxyScheme": null,
+          "proxyHost": null,
+          "proxyPort": 0,
+          "proxyUser": null,
+          "proxyPassword": null,
+          "readTimeoutMs": 0,
+          "maxParallelRequestsCount": 0,
+          "headers": {},
+          "credentials": {
+            "type": "anonymous"
+          },
+          "maxInMemoryBufferSizeInKb": 256
+        },
+        "additionalInfo": {
+          "description": "",
+          "layoutX": 1094,
+          "layoutY": 780
+        }
+      },
+      {
+        "type": "org.thingsboard.rule.engine.metadata.TbGetAttributesNode",
+        "name": "get lora_id",
+        "debugSettings": {
+          "failuresEnabled": false,
+          "allEnabled": false,
+          "allEnabledUntil": 1755965276910
+        },
+        "singletonMode": false,
+        "queueName": null,
+        "configurationVersion": 1,
+        "configuration": {
+          "tellFailureIfAbsent": true,
+          "fetchTo": "METADATA",
+          "clientAttributeNames": [
+            "lora_id"
+          ],
+          "sharedAttributeNames": [],
+          "serverAttributeNames": [],
+          "latestTsKeyNames": [],
+          "getLatestValueWithTs": false
+        },
+        "additionalInfo": {
+          "description": "",
+          "layoutX": 1091,
+          "layoutY": 708
         }
       }
     ],
@@ -448,7 +558,27 @@
       },
       {
         "fromIndex": 14,
+        "toIndex": 15,
+        "type": "Success"
+      },
+      {
+        "fromIndex": 14,
+        "toIndex": 16,
+        "type": "Success"
+      },
+      {
+        "fromIndex": 15,
         "toIndex": 6,
+        "type": "True"
+      },
+      {
+        "fromIndex": 16,
+        "toIndex": 18,
+        "type": "True"
+      },
+      {
+        "fromIndex": 18,
+        "toIndex": 17,
         "type": "Success"
       }
     ],
