@@ -6,7 +6,7 @@ actualizaciones OTA mientras realiza otras tareas.
 
 import asyncio
 from gc import mem_free as gc_mem_free, mem_alloc as gc_mem_alloc, collect as gc_collect
-from machine import Pin as machine_Pin
+from machine import Pin as machine_Pin, freq as machine_freq
 from json import dumps as json_dumps
 import utils
 
@@ -18,15 +18,21 @@ utils.get_custom_logger("updatable_mqtt_client")
 client = utils.get_updatable_mqtt_client()
 
 
-async def memory_report(period_ms):
+async def memory_and_cpu_report(period_ms):
     """
-    Envía telemetría a la plataforma con datos sobre la memoria del heap
-    asignada y libre.
+    Envía telemetría a la plataforma con datos sobre:
+    - La memoria del heap asignada y libre.
+    - La frecuencia de la CPU.
     """
     while True:
         mem_free = gc_mem_free()
         mem_alloc = gc_mem_alloc()
-        telemetry = {"memory_free" : mem_free, "memory_allocated": mem_alloc}
+        cpu_freq = machine_freq()
+        telemetry = {
+            "memory_free" : mem_free,
+            "memory_allocated": mem_alloc,
+            "cpu_frequency": cpu_freq
+        }
         client.send_telemetry(telemetry)
         await asyncio.sleep_ms(period_ms)
 
@@ -89,7 +95,7 @@ async def main():
     client.send_attributes({"ota_connectivity" : "Wifi"})
     await asyncio.gather(
         heartbeat_LED(),
-        memory_report(1_000),
+        memory_and_cpu_report(1_000),
         listen_thingsboard()
     )
 
